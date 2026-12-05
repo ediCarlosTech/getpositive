@@ -21,7 +21,7 @@ export default class ProductDetails {
 
     addProductToCart() {
 
-        console.log(this, this.product);
+        // console.log(this, this.product);
 
         const cartItems = getLocalStorage("so-cart") || [];
         cartItems.push(this.product);
