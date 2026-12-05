@@ -15,3 +15,12 @@ export async function loadPartial(selector, fileName) {
 
   container.innerHTML = await response.text();
 }
+
+export function getLocalStorage(key) {
+  const item = localStorage.getItem(key);
+  return item === null ? null : JSON.parse(item);
+}
+
+export function setLocalStorage(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
