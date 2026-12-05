@@ -53,7 +53,13 @@ backgroundToggle.checked =
 backgroundToggle.addEventListener("change", updateBackground);
 updateBackground();
 
-await Promise.all([
-  loadPartial("#site-header", "header.html"),
-  loadPartial("#site-footer", "footer.html"),
-]);
+async function loadPagePartials() {
+  await Promise.all([
+    loadPartial("#site-header", "header.html"),
+    loadPartial("#site-footer", "footer.html"),
+  ]);
+}
+
+loadPagePartials().catch((error) => {
+  console.error("Failed to load page partials:", error);
+});
