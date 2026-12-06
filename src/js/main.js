@@ -5,6 +5,7 @@ import {
   loadPartial,
   setLocalStorage,
   shareContent,
+  initializeMobileMenu
 } from "./utils.js";
 import quotes from "../json/quotes.json";
 import backgrounds from "../json/backgrounds.json";
@@ -166,8 +167,9 @@ async function loadPagePartials() {
   ]);
 
   initializeThemeToggle();
+  initializeMobileMenu();
 
-  const homeLink = document.querySelector(".site-nav a[href='./index.html']");
+  const homeLink = document.querySelector(".site-nav__link[href='./index.html']");
 
   if (!homeLink) {
     throw new Error("Home navigation link not found.");

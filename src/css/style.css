@@ -1,4 +1,4 @@
-/* Tema e variáveis */
+/* Theme variables */
 :root {
   color-scheme: light;
 
@@ -32,7 +32,7 @@
   --color-border: #343434;
 }
 
-/* Regras básicas */
+/* Base rules */
 * {
   box-sizing: border-box;
 }
@@ -56,14 +56,19 @@ h3 {
   font-family: var(--font-heading);
 }
 
+h1 {
+  margin: 0;
+}
+
 a {
   color: var(--color-primary);
 }
 
-/* Cabeçalho e navegação: mobile-first */
+/* Header and mobile-first navigation */
 .site-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "brand controls";
   align-items: center;
   gap: 1rem;
   padding: 1rem;
@@ -72,9 +77,8 @@ a {
 }
 
 .brand {
+  grid-area: brand;
   display: grid;
-  grid-column: 1;
-  grid-row: 1;
   color: var(--color-primary);
   text-align: left;
   text-decoration: none;
@@ -91,31 +95,90 @@ a {
   font-size: 0.8rem;
 }
 
-.site-nav {
-  grid-column: 1 / -1;
-  grid-row: 2;
+.header-controls {
+  position: relative;
+  z-index: 1002;
+  grid-area: controls;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1rem;
+  align-items: center;
+  gap: 0.25rem;
 }
 
-.site-nav a {
-  padding: 0.4rem;
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1001;
+  display: flex;
+  width: 50vw;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 1.5rem 1rem 1rem;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 1rem rgb(0 0 0 / 20%);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 250ms ease,
+    visibility 0s linear 250ms;
+}
+
+.site-nav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.site-nav .site-nav__link {
+  padding: 0.75rem;
   border-bottom: 3px solid transparent;
   color: var(--color-text);
+  text-align: left;
   text-decoration: none;
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav .site-nav__link[aria-current="page"] {
   border-bottom-color: var(--color-primary);
   color: var(--color-primary);
   font-weight: 700;
 }
 
-.theme-toggle {
-  grid-column: 2;
-  grid-row: 1;
+.site-nav > .brand--drawer {
+  display: grid;
+  margin-bottom: 1rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.site-nav .brand__name {
+  font-size: 1.1rem;
+}
+
+body.menu-open .site-header > .brand {
+  visibility: hidden;
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: rgb(0 0 0 / 50%);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.theme-toggle,
+.menu-toggle {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -123,17 +186,26 @@ a {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-accent);
-  font-size: 1.5rem;
   cursor: pointer;
 }
 
-.theme-toggle:focus-visible {
+.theme-toggle {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+.menu-toggle {
+  color: var(--color-text);
+  font-size: 1.75rem;
+}
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Conteúdo principal e cartão da citação */
+/* Main content and quote card */
 .page-content {
   flex: 1;
   display: flex;
@@ -193,7 +265,7 @@ a {
   color: var(--color-muted);
 }
 
-/* Imagem opcional atrás do conteúdo do cartão */
+/* Optional image behind the card content */
 .quote-card__background {
   position: absolute;
   inset: 0;
@@ -231,7 +303,7 @@ a {
   color: #ffffff;
 }
 
-/* Botões de ação */
+/* Action buttons */
 .quote-actions {
   display: grid;
   gap: 0.75rem;
@@ -266,7 +338,7 @@ a {
   opacity: 0.6;
 }
 
-/* Mensagem de estado do compartilhamento */
+/* Sharing status message */
 .share-status {
   min-height: 1.5em;
   margin: 0.5rem 0 0;
@@ -274,7 +346,7 @@ a {
   text-align: center;
 }
 
-/* Aviso e opção de imagem */
+/* Notice and image option */
 .notice {
   position: relative;
   margin-top: 1rem;
@@ -314,7 +386,7 @@ a {
   cursor: pointer;
 }
 
-/* Página Favorites */
+/* Favorites page */
 .favorites-list {
   display: grid;
   gap: 1rem;
@@ -323,7 +395,7 @@ a {
   list-style: none;
 }
 
-/* Rodapé */
+/* Footer */
 .site-footer {
   padding: 1.5rem 1rem;
   border-top: 1px solid var(--color-border);
@@ -336,27 +408,63 @@ a {
   margin: 0.25rem;
 }
 
-/* Ajustes para telas maiores */
+/* Reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
+}
+
+/* Larger screens */
 @media (min-width: 48rem) {
   .site-header {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav controls";
     padding-inline: 2rem;
   }
 
-  .brand {
-    grid-column: 1;
-    grid-row: 1;
+  .header-controls {
+    position: static;
+    z-index: auto;
   }
 
   .site-nav {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
+    position: static;
+    grid-area: nav;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
   }
 
-  .theme-toggle {
-    grid-column: 3;
-    grid-row: 1;
+  .site-nav > .brand--drawer {
+  display: none;
+}
+
+.site-header > .brand {
+  visibility: visible;
+}
+
+  .menu-backdrop {
+    display: none;
+  }
+
+  body.menu-open {
+    overflow: visible;
+  }
+
+  .menu-toggle {
+    display: none;
   }
 
   .page-content {

@@ -2,6 +2,7 @@ import {
   applySavedTheme,
   initializeThemeToggle,
   loadPartial,
+  initializeMobileMenu
 } from "./utils.js";
 
 applySavedTheme();
@@ -33,13 +34,14 @@ async function loadPagePartials() {
   ]);
 
   initializeThemeToggle();
+  initializeMobileMenu();
 
-  document.querySelectorAll(".site-nav a").forEach((link) => {
+  document.querySelectorAll(".site-nav__link").forEach((link) => {
     link.removeAttribute("aria-current");
   });
 
   const settingsLink = document.querySelector(
-    ".site-nav a[href='./settings.html']",
+    ".site-nav__link[href='./settings.html']",
   );
 
   if (!settingsLink) {

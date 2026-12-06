@@ -4,6 +4,7 @@ import {
   initializeThemeToggle,
   loadPartial,
   setLocalStorage,
+  initializeMobileMenu
 } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
@@ -158,13 +159,14 @@ async function loadPagePartials() {
   ]);
 
   initializeThemeToggle();
+  initializeMobileMenu();
 
-  document.querySelectorAll(".site-nav a").forEach((link) => {
+  document.querySelectorAll(".site-nav__link").forEach((link) => {
     link.removeAttribute("aria-current");
   });
 
   const favoritesLink = document.querySelector(
-    ".site-nav a[href='./favorites.html']",
+    ".site-nav__link[href='./favorites.html']",
   );
 
   if (!favoritesLink) {

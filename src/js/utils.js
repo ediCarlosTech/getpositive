@@ -101,3 +101,56 @@ export function initializeThemeToggle() {
     updateThemeButton();
   });
 }
+
+
+export function initializeMobileMenu() {
+  const menuToggle = document.querySelector("#menu-toggle");
+  const menuIcon = document.querySelector("#menu-icon");
+  const siteNav = document.querySelector("#site-nav");
+  const menuBackdrop = document.querySelector("#menu-backdrop");
+
+  if (!menuToggle || !menuIcon || !siteNav || !menuBackdrop) {
+    throw new Error("Mobile navigation elements not found.");
+  }
+
+  function setMenuOpen(isOpen) {
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu",
+    );
+
+    menuBackdrop.hidden = !isOpen;
+    document.body.classList.toggle("menu-open", isOpen);
+
+    menuIcon.textContent = isOpen ? "×" : "☰";
+    siteNav.classList.toggle("is-open", isOpen);
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  siteNav.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      setMenuOpen(false);
+    }
+  });
+
+  menuBackdrop.addEventListener("click", () => {
+  setMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+  }
+});
+
+  window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
+    if (event.matches) {
+      setMenuOpen(false);
+    }
+  });
+}

@@ -5,6 +5,7 @@ import {
   loadPartial,
   setLocalStorage,
   shareContent,
+  initializeMobileMenu
 } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
@@ -177,13 +178,14 @@ async function loadPagePartials() {
   ]);
 
   initializeThemeToggle();
+  initializeMobileMenu();
 
-  document.querySelectorAll(".site-nav a").forEach((link) => {
+  document.querySelectorAll(".site-nav__link").forEach((link) => {
     link.removeAttribute("aria-current");
   });
 
   const scriptureLink = document.querySelector(
-    ".site-nav a[href='./scripture.html']",
+    ".site-nav__link[href='./scripture.html']",
   );
 
   if (!scriptureLink) {
