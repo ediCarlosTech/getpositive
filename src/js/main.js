@@ -10,6 +10,9 @@ const backgroundToggle = document.querySelector("#background-toggle");
 const newQuoteButton = document.querySelector("#new-quote");
 const saveQuoteButton = document.querySelector("#save-quote");
 
+const shareQuoteButton = document.querySelector("#share-quote");
+const shareStatus = document.querySelector("#share-status");
+
 if (
   !quoteText ||
   !quoteAuthor ||
@@ -17,7 +20,9 @@ if (
   !quoteBackground ||
   !backgroundToggle ||
   !newQuoteButton ||
-  !saveQuoteButton
+  !saveQuoteButton ||
+  !shareQuoteButton ||
+  !shareStatus
 ) {
   throw new Error("Quote or background elements not found in the page.");
 }
@@ -37,15 +42,72 @@ function getFavorites() {
   return getLocalStorage(favoritesStorageKey) ?? [];
 }
 
+function isSavedQuote(favorite, quote) {
+  return (
+    (favorite.type ?? "quote") === "quote" &&
+    favorite.id === quote.id
+  );
+}
+
 // code to handle new quote
 let currentQuoteIndex = 0;
+
+async function shareCurrentQuote() {
+  const quote = quotes[currentQuoteIndex];
+  const text = `“${quote.text}” — ${quote.author}`;
+  const url = window.location.href;
+
+  shareStatus.textContent = "";
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: "Get Positive 2.0",
+        text,
+        url,
+      });
+
+      shareStatus.textContent = "Quote shared.";
+      return;
+    } catch (error) {
+      if (error && error.name === "AbortError") {
+        shareStatus.textContent = "Sharing cancelled.";
+        return;
+      }
+
+      console.error("Native sharing failed:", error);
+    }
+  }
+
+  if (!window.isSecureContext || !navigator.clipboard) {
+    const error = new Error(
+      "Sharing and clipboard access are unavailable in this browser context.",
+    );
+
+    console.error(error);
+    shareStatus.textContent =
+      "Sharing is unavailable here. Please try using the deployed site.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    shareStatus.textContent = "Quote and page link copied.";
+  } catch (error) {
+    console.error("Could not copy the quote:", error);
+    shareStatus.textContent =
+      "Could not share or copy the quote. Please try again.";
+  }
+}
+
+shareQuoteButton.addEventListener("click", shareCurrentQuote);
 
 function displayQuote(quote) {
   quoteText.textContent = `"${quote.text}"`;
   quoteAuthor.textContent = `— ${quote.author}`;
 
-  const isFavorite = getFavorites().some(
-   (favorite) => favorite.id === quote.id,
+  const isFavorite = getFavorites().some((favorite) =>
+    isSavedQuote(favorite, quote),
   );
 
   saveQuoteButton.textContent = isFavorite ? "Saved" : "Save";
@@ -96,13 +158,13 @@ updateBackground();
 saveQuoteButton.addEventListener("click", () => {
   const quote = quotes[currentQuoteIndex];
   const favorites = getFavorites();
-  const isFavorite = favorites.some(
-    (favorite) => favorite.id === quote.id,
+  const isFavorite = favorites.some((favorite) =>
+    isSavedQuote(favorite, quote),
   );
 
   const updatedFavorites = isFavorite
-    ? favorites.filter((favorite) => favorite.id !== quote.id)
-    : [...favorites, quote];
+    ? favorites.filter((favorite) => !isSavedQuote(favorite, quote))
+    : [...favorites, { ...quote, type: "quote" }];
 
   setLocalStorage(favoritesStorageKey, updatedFavorites);
   displayQuote(quote);
@@ -113,8 +175,19 @@ async function loadPagePartials() {
     loadPartial("#site-header", "header.html"),
     loadPartial("#site-footer", "footer.html"),
   ]);
+
+  const homeLink = document.querySelector(
+  '.site-nav a[href="./index.html"]',
+);
+
+if (!homeLink) {
+  throw new Error("Home navigation link not found.");
+}
+
+homeLink.setAttribute("aria-current", "page");
 }
 
 loadPagePartials().catch((error) => {
   console.error("Failed to load page partials:", error);
 });
+

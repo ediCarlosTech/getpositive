@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find encouragement in scripture." />
+    <title>Get Positive 2.0 | Scripture</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/scripture.js"></script>
+</head>
+
+<body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="page-content">
+        <h1>Scripture</h1>
+
+        <section class="quote-card" aria-labelledby="scripture-reference">
+            <img class="quote-card__background" id="scripture-background" alt="" />
+
+            <p class="quote-card__label" id="scripture-reference"></p>
+
+            <blockquote>
+                <p class="quote-card__text" id="scripture-text"></p>
+            </blockquote>
+
+            <p class="quote-card__author" id="scripture-translation"></p>
+        </section>
+
+        <div class="quote-actions" role="group" aria-label="Scripture actions">
+            <button class="button button--primary" id="save-scripture" type="button" aria-pressed="false">
+                Save
+            </button>
+
+            <button class="button button--primary" id="new-scripture" type="button">
+                New Scripture
+            </button>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+</body>
+
+</html>

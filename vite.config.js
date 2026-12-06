@@ -9,6 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "src/index.html"),
+        favorites: resolve(__dirname, "src/favorites.html"),
+        scripture: resolve(__dirname, "src/scripture.html"),
       },
     },
   },

@@ -95,11 +95,15 @@ a {
   padding: 0.4rem;
   color: var(--color-text);
   text-decoration: none;
+
+   border-bottom: 3px solid transparent;
 }
 
 .site-nav a[aria-current="page"] {
   color: var(--color-primary);
   font-weight: 700;
+
+  border-bottom-color: var(--color-primary);
 }
 
 /* Conteúdo principal e cartão da citação */
@@ -132,6 +136,14 @@ a {
 
 .quote-card blockquote {
   margin: 0;
+}
+
+.quote-card + .quote-actions {
+  margin-top: 1rem;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .quote-card__text {
@@ -220,6 +232,15 @@ a {
   opacity: 0.6;
 }
 
+/* share button */ 
+
+.share-status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
 /* Aviso e opção de imagem */
 .notice {
   margin-top: 1rem;
@@ -245,6 +266,15 @@ a {
   height: 1.125rem;
   margin: 0;
   accent-color: var(--color-primary);
+}
+
+/* favorites page */
+.favorites-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* Rodapé */
