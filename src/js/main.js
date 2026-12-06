@@ -14,23 +14,28 @@ const quoteText = document.querySelector("#quote-text");
 const quoteAuthor = document.querySelector("#quote-author");
 const quoteCard = document.querySelector(".quote-card");
 const quoteBackground = document.querySelector("#quote-background");
-const backgroundToggle = document.querySelector("#background-toggle");
 const newQuoteButton = document.querySelector("#new-quote");
 const saveQuoteButton = document.querySelector("#save-quote");
 
 const shareQuoteButton = document.querySelector("#share-quote");
 const shareStatus = document.querySelector("#share-status");
 
+const backgroundNotice = document.querySelector("#background-notice");
+const dismissBackgroundNoticeButton = document.querySelector(
+  "#dismiss-background-notice",
+);
+
 if (
   !quoteText ||
   !quoteAuthor ||
   !quoteCard ||
   !quoteBackground ||
-  !backgroundToggle ||
   !newQuoteButton ||
   !saveQuoteButton ||
   !shareQuoteButton ||
-  !shareStatus
+  !shareStatus ||
+  !backgroundNotice ||
+  !dismissBackgroundNoticeButton
 ) {
   throw new Error("Quote or background elements not found in the page.");
 }
@@ -42,6 +47,19 @@ if (quotes.length === 0) {
 if (backgrounds.length === 0) {
   throw new Error("No background images available.");
 }
+
+// handle message of showing possibility of enabling background image
+const backgroundNoticeDismissedKey =
+  "getpositive-background-notice-dismissed";
+
+if (getLocalStorage(backgroundNoticeDismissedKey) === true) {
+  backgroundNotice.hidden = true;
+}
+
+dismissBackgroundNoticeButton.addEventListener("click", () => {
+  backgroundNotice.hidden = true;
+  setLocalStorage(backgroundNoticeDismissedKey, true);
+});
 
 // handle favoritie quotes
 const favoritesStorageKey = "getpositive-favorites";
@@ -97,16 +115,14 @@ newQuoteButton.addEventListener("click", () => {
 
   displayQuote(quotes[currentQuoteIndex]);
 
-  if (backgroundToggle.checked) {
-    updateBackground();
-  }
+  updateBackground();
 });
 
 // variavel to set localstorage to toggle showing background images
 const backgroundPreferenceKey = "getpositive-background-images";
 
 function updateBackground() {
-  const enabled = backgroundToggle.checked;
+  const enabled = localStorage.getItem(backgroundPreferenceKey) === "true";
 
   quoteCard.classList.toggle("quote-card--with-background", enabled);
 
@@ -117,13 +133,8 @@ function updateBackground() {
     quoteBackground.removeAttribute("src");
   }
 
-  localStorage.setItem(backgroundPreferenceKey, String(enabled));
 }
 
-backgroundToggle.checked =
-  localStorage.getItem(backgroundPreferenceKey) === "true";
-
-backgroundToggle.addEventListener("change", updateBackground);
 updateBackground();
 
 // handle saved quotes

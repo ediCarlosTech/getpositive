@@ -1,13 +1,32 @@
 import {
   applySavedTheme,
-  getLocalStorage,
   initializeThemeToggle,
   loadPartial,
-  setLocalStorage,
-  shareContent,
 } from "./utils.js";
-  
+
 applySavedTheme();
+
+const backgroundToggle = document.querySelector(
+  "#settings-background-toggle",
+);
+const settingsStatus = document.querySelector("#settings-status");
+const backgroundPreferenceKey = "getpositive-background-images";
+
+if (!backgroundToggle || !settingsStatus) {
+  throw new Error("Settings page controls not found.");
+}
+
+backgroundToggle.checked =
+  localStorage.getItem(backgroundPreferenceKey) === "true";
+
+backgroundToggle.addEventListener("change", () => {
+  const enabled = backgroundToggle.checked;
+  localStorage.setItem(backgroundPreferenceKey, String(enabled));
+
+  settingsStatus.textContent = enabled
+    ? "Background images enabled."
+    : "Background images disabled.";
+});
 
 async function loadPagePartials() {
   await Promise.all([
