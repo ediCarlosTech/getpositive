@@ -7,6 +7,7 @@ import {
   shareContent, } from "./utils.js";
 import quotes from "../json/quotes.json";
 import backgrounds from "../json/backgrounds.json";
+import { getRandomQuote } from "./quoteApi.js";
 
 applySavedTheme();
 
@@ -76,11 +77,11 @@ function isSavedQuote(favorite, quote) {
 }
 
 // code to handle new quote
-let currentQuoteIndex = 0;
+let currentQuote = quotes[0];
 
 // share quote
 shareQuoteButton.addEventListener("click", () => {
-  const quote = quotes[currentQuoteIndex];
+  const quote = currentQuote;
 
   shareContent(
     {
@@ -93,6 +94,8 @@ shareQuoteButton.addEventListener("click", () => {
 });
 
 function displayQuote(quote) {
+  currentQuote = quote;
+
   quoteText.textContent = `"${quote.text}"`;
   quoteAuthor.textContent = `— ${quote.author}`;
 
@@ -104,19 +107,26 @@ function displayQuote(quote) {
   saveQuoteButton.setAttribute("aria-pressed", String(isFavorite));
 }
 
-displayQuote(quotes[currentQuoteIndex]);
+displayQuote(currentQuote);
 
-newQuoteButton.disabled = quotes.length < 2;
+async function loadQuote() {
+  newQuoteButton.disabled = true;
+  shareStatus.textContent = "";
 
-newQuoteButton.addEventListener("click", () => {
-  // Choose a non-zero offset to avoid showing the current quote again.
-  const offset = 1 + Math.floor(Math.random() * (quotes.length - 1));
-  currentQuoteIndex = (currentQuoteIndex + offset) % quotes.length;
+  try {
+    const quote = await getRandomQuote();
+    displayQuote(quote);
+    updateBackground();
+  } catch (error) {
+    console.error("Could not load a quote:", error);
+    shareStatus.textContent = "Could not load a quote. Please try again.";
+  } finally {
+    newQuoteButton.disabled = false;
+  }
+}
 
-  displayQuote(quotes[currentQuoteIndex]);
-
-  updateBackground();
-});
+newQuoteButton.addEventListener("click", loadQuote);
+loadQuote();
 
 // variavel to set localstorage to toggle showing background images
 const backgroundPreferenceKey = "getpositive-background-images";
@@ -139,7 +149,7 @@ updateBackground();
 
 // handle saved quotes
 saveQuoteButton.addEventListener("click", () => {
-  const quote = quotes[currentQuoteIndex];
+  const quote = currentQuote;
   const favorites = getFavorites();
   const isFavorite = favorites.some((favorite) =>
     isSavedQuote(favorite, quote),
