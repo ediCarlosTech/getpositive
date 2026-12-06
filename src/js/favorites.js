@@ -1,9 +1,13 @@
 import {
+  applySavedTheme,
   getLocalStorage,
+  initializeThemeToggle,
   loadPartial,
   setLocalStorage,
-} from "./utils.js";
+  shareContent, } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
+
+applySavedTheme();
 
 const favoritesKey = "getpositive-favorites";
 const backgroundPreferenceKey = "getpositive-background-images";
@@ -160,6 +164,8 @@ async function loadPagePartials() {
     loadPartial("#site-header", "header.html"),
     loadPartial("#site-footer", "footer.html"),
   ]);
+
+  initializeThemeToggle();
 
   document.querySelectorAll(".site-nav a").forEach((link) => {
     link.removeAttribute("aria-current");

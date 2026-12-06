@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(__dirname, "src/index.html"),
         favorites: resolve(__dirname, "src/favorites.html"),
         scripture: resolve(__dirname, "src/scripture.html"),
+        settings: resolve(__dirname, "src/settings.html")
       },
     },
   },

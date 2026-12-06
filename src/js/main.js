@@ -1,6 +1,14 @@
-import { loadPartial, getLocalStorage, setLocalStorage } from "./utils.js";
+import {
+  applySavedTheme,
+  getLocalStorage,
+  initializeThemeToggle,
+  loadPartial,
+  setLocalStorage,
+  shareContent, } from "./utils.js";
 import quotes from "../json/quotes.json";
 import backgrounds from "../json/backgrounds.json";
+
+applySavedTheme();
 
 const quoteText = document.querySelector("#quote-text");
 const quoteAuthor = document.querySelector("#quote-author");
@@ -52,55 +60,19 @@ function isSavedQuote(favorite, quote) {
 // code to handle new quote
 let currentQuoteIndex = 0;
 
-async function shareCurrentQuote() {
+// share quote
+shareQuoteButton.addEventListener("click", () => {
   const quote = quotes[currentQuoteIndex];
-  const text = `“${quote.text}” — ${quote.author}`;
-  const url = window.location.href;
 
-  shareStatus.textContent = "";
-
-  if (typeof navigator.share === "function") {
-    try {
-      await navigator.share({
-        title: "Get Positive 2.0",
-        text,
-        url,
-      });
-
-      shareStatus.textContent = "Quote shared.";
-      return;
-    } catch (error) {
-      if (error && error.name === "AbortError") {
-        shareStatus.textContent = "Sharing cancelled.";
-        return;
-      }
-
-      console.error("Native sharing failed:", error);
-    }
-  }
-
-  if (!window.isSecureContext || !navigator.clipboard) {
-    const error = new Error(
-      "Sharing and clipboard access are unavailable in this browser context.",
-    );
-
-    console.error(error);
-    shareStatus.textContent =
-      "Sharing is unavailable here. Please try using the deployed site.";
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(`${text}\n${url}`);
-    shareStatus.textContent = "Quote and page link copied.";
-  } catch (error) {
-    console.error("Could not copy the quote:", error);
-    shareStatus.textContent =
-      "Could not share or copy the quote. Please try again.";
-  }
-}
-
-shareQuoteButton.addEventListener("click", shareCurrentQuote);
+  shareContent(
+    {
+      title: "Get Positive 2.0",
+      text: `“${quote.text}” — ${quote.author}`,
+      url: window.location.href,
+    },
+    shareStatus,
+  );
+});
 
 function displayQuote(quote) {
   quoteText.textContent = `"${quote.text}"`;
@@ -175,6 +147,8 @@ async function loadPagePartials() {
     loadPartial("#site-header", "header.html"),
     loadPartial("#site-footer", "footer.html"),
   ]);
+
+  initializeThemeToggle();
 
   const homeLink = document.querySelector(
   '.site-nav a[href="./index.html"]',

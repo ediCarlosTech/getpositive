@@ -1,10 +1,14 @@
 import {
+  applySavedTheme,
   getLocalStorage,
+  initializeThemeToggle,
   loadPartial,
   setLocalStorage,
-} from "./utils.js";
+  shareContent, } from "./utils.js";
 import scriptures from "../json/scriptures.json";
 import backgrounds from "../json/backgrounds.json";
+
+applySavedTheme();
 
 const referenceElement = document.querySelector("#scripture-reference");
 const textElement = document.querySelector("#scripture-text");
@@ -14,6 +18,11 @@ const scriptureCard = document.querySelector(".quote-card");
 const scriptureBackground = document.querySelector("#scripture-background");
 const saveScriptureButton = document.querySelector("#save-scripture");
 
+const shareScriptureButton = document.querySelector("#share-scripture");
+const scriptureShareStatus = document.querySelector(
+  "#scripture-share-status",
+);
+
 if (
   !referenceElement ||
   !textElement ||
@@ -21,7 +30,9 @@ if (
   !newScriptureButton ||
     !scriptureCard ||
     !scriptureBackground ||
-    !saveScriptureButton
+  !saveScriptureButton ||
+  !shareScriptureButton ||
+  !scriptureShareStatus
 ) {
   throw new Error("Scripture page elements not found.");
 }
@@ -104,6 +115,20 @@ newScriptureButton.addEventListener("click", () => {
     updateBackground();
 });
 
+// share scripture
+shareScriptureButton.addEventListener("click", () => {
+  const scripture = scriptures[currentScriptureIndex];
+
+  shareContent(
+    {
+      title: "Get Positive 2.0 | Scripture",
+      text: `“${scripture.text}” — ${scripture.reference} (${scripture.translation})`,
+      url: window.location.href,
+    },
+    scriptureShareStatus,
+  );
+});
+
 saveScriptureButton.addEventListener("click", () => {
   const scripture = scriptures[currentScriptureIndex];
   const favorites = getFavorites();
@@ -131,6 +156,8 @@ async function loadPagePartials() {
     loadPartial("#site-header", "header.html"),
     loadPartial("#site-footer", "footer.html"),
   ]);
+
+  initializeThemeToggle();
 
   document.querySelectorAll(".site-nav a").forEach((link) => {
     link.removeAttribute("aria-current");
