@@ -3,7 +3,8 @@
   color-scheme: light;
 
   --color-primary: #2e7d32;
-  --color-secondary: #81c784;
+  --color-secondary: #4caf50;
+  --color-on-secondary: #121212;
   --color-accent: #ffd54f;
   --color-on-primary: #ffffff;
 
@@ -23,6 +24,7 @@
 
   --color-primary: #81c784;
   --color-secondary: #2e7d32;
+  --color-on-secondary: #fff;
   --color-on-primary: #121212;
 
   --color-background: #121212;
@@ -190,7 +192,7 @@ body.menu-open {
 }
 
 .theme-toggle {
-  color: var(--color-accent);
+  color: var(--color-primary);
   font-size: 1.5rem;
 }
 
@@ -327,6 +329,7 @@ body.menu-open {
 
 .button--secondary {
   background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
 }
 
 .button--accent {

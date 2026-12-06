@@ -5,7 +5,8 @@ import {
   loadPartial,
   setLocalStorage,
   shareContent,
-  initializeMobileMenu
+  initializeMobileMenu,
+  initializeFooter
 } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
@@ -177,6 +178,7 @@ async function loadPagePartials() {
     loadPartial("#site-footer", "footer.html"),
   ]);
 
+  initializeFooter();
   initializeThemeToggle();
   initializeMobileMenu();
 

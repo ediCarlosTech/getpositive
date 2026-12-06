@@ -82,7 +82,7 @@ export function initializeThemeToggle() {
   function updateThemeButton() {
     const isDark = document.documentElement.dataset.theme === "dark";
 
-    themeIcon.textContent = isDark ? "🌙" : "☀️";
+    themeIcon.textContent = isDark ? "☾︎" : "☀︎";
     themeToggle.setAttribute(
       "aria-label",
       isDark ? "Switch to light mode" : "Switch to dark mode",
@@ -153,4 +153,28 @@ document.addEventListener("keydown", (event) => {
       setMenuOpen(false);
     }
   });
+}
+
+export function initializeFooter() {
+
+  const yearElement = document.querySelector("#currentyear");
+  const lastModifiedElement = document.querySelector("#lastModified");
+
+  if (!yearElement || !lastModifiedElement) {
+    throw new Error("Footer date elements not found.");
+  }
+
+  yearElement.textContent = String(new Date().getFullYear());
+
+  const lastModifiedDate = new Date(document.lastModified);
+  const formattedDate = lastModifiedDate.toLocaleDateString('pt-BR', {
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
+  lastModifiedElement.textContent = `Last Modification: ${formattedDate}`;
+
 }

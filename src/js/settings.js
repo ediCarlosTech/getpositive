@@ -2,7 +2,8 @@ import {
   applySavedTheme,
   initializeThemeToggle,
   loadPartial,
-  initializeMobileMenu
+  initializeMobileMenu,
+  initializeFooter
 } from "./utils.js";
 
 applySavedTheme();
@@ -33,6 +34,7 @@ async function loadPagePartials() {
     loadPartial("#site-footer", "footer.html"),
   ]);
 
+  initializeFooter();
   initializeThemeToggle();
   initializeMobileMenu();
 
