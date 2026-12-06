@@ -102,7 +102,6 @@ export function initializeThemeToggle() {
   });
 }
 
-
 export function initializeMobileMenu() {
   const menuToggle = document.querySelector("#menu-toggle");
   const menuIcon = document.querySelector("#menu-icon");
@@ -139,24 +138,25 @@ export function initializeMobileMenu() {
   });
 
   menuBackdrop.addEventListener("click", () => {
-  setMenuOpen(false);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
     setMenuOpen(false);
-  }
-});
+  });
 
-  window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => {
-    if (event.matches) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
       setMenuOpen(false);
     }
   });
+
+  window
+    .matchMedia("(min-width: 48rem)")
+    .addEventListener("change", (event) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    });
 }
 
 export function initializeFooter() {
-
   const yearElement = document.querySelector("#currentyear");
   const lastModifiedElement = document.querySelector("#lastModified");
 
@@ -167,14 +167,13 @@ export function initializeFooter() {
   yearElement.textContent = String(new Date().getFullYear());
 
   const lastModifiedDate = new Date(document.lastModified);
-  const formattedDate = lastModifiedDate.toLocaleDateString('pt-BR', {
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
+  const formattedDate = lastModifiedDate.toLocaleDateString("pt-BR", {
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
   });
 
   lastModifiedElement.textContent = `Last Modification: ${formattedDate}`;
-
 }

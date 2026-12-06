@@ -6,7 +6,7 @@ import {
   setLocalStorage,
   shareContent,
   initializeMobileMenu,
-  initializeFooter
+  initializeFooter,
 } from "./utils.js";
 import quotes from "../json/quotes.json";
 import backgrounds from "../json/backgrounds.json";
@@ -104,6 +104,14 @@ function displayQuote(quote) {
 
   saveQuoteButton.textContent = isFavorite ? "Saved" : "Save";
   saveQuoteButton.setAttribute("aria-pressed", String(isFavorite));
+
+  quoteCard.classList.remove("quote-card--content-loaded");
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      quoteCard.classList.add("quote-card--content-loaded");
+    });
+  });
 }
 
 displayQuote(currentQuote);
@@ -171,7 +179,9 @@ async function loadPagePartials() {
   initializeThemeToggle();
   initializeMobileMenu();
 
-  const homeLink = document.querySelector(".site-nav__link[href='./index.html']");
+  const homeLink = document.querySelector(
+    ".site-nav__link[href='./index.html']",
+  );
 
   if (!homeLink) {
     throw new Error("Home navigation link not found.");

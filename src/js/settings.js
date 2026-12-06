@@ -3,7 +3,7 @@ import {
   initializeThemeToggle,
   loadPartial,
   initializeMobileMenu,
-  initializeFooter
+  initializeFooter,
 } from "./utils.js";
 
 applySavedTheme();

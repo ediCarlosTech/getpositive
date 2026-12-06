@@ -5,7 +5,7 @@ import {
   loadPartial,
   setLocalStorage,
   initializeMobileMenu,
-  initializeFooter
+  initializeFooter,
 } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 

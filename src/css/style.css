@@ -225,6 +225,8 @@ body.menu-open {
   flex: 1;
   align-content: center;
 
+  animation: card-enter 350ms ease-out both;
+
   gap: 1rem;
   overflow: hidden;
   isolation: isolate;
@@ -233,6 +235,34 @@ body.menu-open {
   border-radius: 0.75rem;
   background-color: var(--color-surface);
   text-align: center;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-card--content-loaded {
+  animation: card-content-enter 350ms ease-out both;
+}
+
+@keyframes card-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quote-card__label {
@@ -320,6 +350,9 @@ body.menu-open {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .button--primary {
@@ -339,6 +372,17 @@ body.menu-open {
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgb(0 0 0 / 18%);
+  }
+}
+
+.button:not(:disabled):active {
+  transform: scale(0.98);
 }
 
 /* Sharing status message */
@@ -413,8 +457,19 @@ body.menu-open {
 
 /* Reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .site-nav {
+  .site-nav,
+  .button {
     transition: none;
+  }
+
+  .quote-card,
+  .quote-card--content-loaded {
+    animation: none;
+  }
+
+  .button:not(:disabled):hover,
+  .button:not(:disabled):active {
+    transform: none;
   }
 }
 
@@ -451,12 +506,12 @@ body.menu-open {
   }
 
   .site-nav > .brand--drawer {
-  display: none;
-}
+    display: none;
+  }
 
-.site-header > .brand {
-  visibility: visible;
-}
+  .site-header > .brand {
+    visibility: visible;
+  }
 
   .menu-backdrop {
     display: none;

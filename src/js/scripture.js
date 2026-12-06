@@ -6,7 +6,7 @@ import {
   setLocalStorage,
   shareContent,
   initializeMobileMenu,
-  initializeFooter
+  initializeFooter,
 } from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
@@ -65,6 +65,14 @@ function displayScripture(scripture) {
   referenceElement.textContent = scripture.reference;
   textElement.textContent = `“${scripture.text}”`;
   translationElement.textContent = scripture.translation;
+
+  scriptureCard.classList.remove("quote-card--content-loaded");
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      scriptureCard.classList.add("quote-card--content-loaded");
+    });
+  });
 
   const isFavorite = isSavedScripture(scripture);
   saveScriptureButton.textContent = isFavorite ? "Saved" : "Save";
