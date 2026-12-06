@@ -4,7 +4,8 @@ import {
   initializeThemeToggle,
   loadPartial,
   setLocalStorage,
-  shareContent, } from "./utils.js";
+  shareContent,
+} from "./utils.js";
 import quotes from "../json/quotes.json";
 import backgrounds from "../json/backgrounds.json";
 import { getRandomQuote } from "./quoteApi.js";
@@ -50,8 +51,7 @@ if (backgrounds.length === 0) {
 }
 
 // handle message of showing possibility of enabling background image
-const backgroundNoticeDismissedKey =
-  "getpositive-background-notice-dismissed";
+const backgroundNoticeDismissedKey = "getpositive-background-notice-dismissed";
 
 if (getLocalStorage(backgroundNoticeDismissedKey) === true) {
   backgroundNotice.hidden = true;
@@ -70,10 +70,7 @@ function getFavorites() {
 }
 
 function isSavedQuote(favorite, quote) {
-  return (
-    (favorite.type ?? "quote") === "quote" &&
-    favorite.id === quote.id
-  );
+  return (favorite.type ?? "quote") === "quote" && favorite.id === quote.id;
 }
 
 // code to handle new quote
@@ -142,7 +139,6 @@ function updateBackground() {
   } else {
     quoteBackground.removeAttribute("src");
   }
-
 }
 
 updateBackground();
@@ -171,18 +167,15 @@ async function loadPagePartials() {
 
   initializeThemeToggle();
 
-  const homeLink = document.querySelector(
-  '.site-nav a[href="./index.html"]',
-);
+  const homeLink = document.querySelector(".site-nav a[href='./index.html']");
 
-if (!homeLink) {
-  throw new Error("Home navigation link not found.");
-}
+  if (!homeLink) {
+    throw new Error("Home navigation link not found.");
+  }
 
-homeLink.setAttribute("aria-current", "page");
+  homeLink.setAttribute("aria-current", "page");
 }
 
 loadPagePartials().catch((error) => {
   console.error("Failed to load page partials:", error);
 });
-

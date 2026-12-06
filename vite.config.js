@@ -11,14 +11,14 @@ export default defineConfig({
         main: resolve(__dirname, "src/index.html"),
         favorites: resolve(__dirname, "src/favorites.html"),
         scripture: resolve(__dirname, "src/scripture.html"),
-        settings: resolve(__dirname, "src/settings.html")
+        settings: resolve(__dirname, "src/settings.html"),
       },
     },
   },
 
   server: {
     proxy: {
-      "/api": "http://localhost:3000"
-    }
-  }
+      "/api": "http://localhost:3000",
+    },
+  },
 });

@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Get Positive 2.0 | Settings</title>
@@ -9,36 +8,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
-        rel="stylesheet" />
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/style.css" />
 
     <script type="module" src="./js/settings.js"></script>
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="site-header" id="site-header"></header>
 
     <main class="page-content">
-        <h1>Settings</h1>
+      <h1>Settings</h1>
 
-        <form class="settings-form">
-            
+      <form class="settings-form">
+        <fieldset>
+          <legend>Background images</legend>
 
-            <fieldset>
-                <legend>Background images</legend>
+          <label>
+            <input type="checkbox" id="settings-background-toggle" />
+            Show inspirational background images
+          </label>
+        </fieldset>
 
-                <label>
-                    <input type="checkbox" id="settings-background-toggle" />
-                    Show inspirational background images
-                </label>
-            </fieldset>
-
-            <p id="settings-status" role="status" aria-live="polite"></p>
-        </form>
+        <p id="settings-status" role="status" aria-live="polite"></p>
+      </form>
     </main>
 
     <footer class="site-footer" id="site-footer"></footer>
-</body>
-
+  </body>
 </html>

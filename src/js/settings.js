@@ -6,9 +6,7 @@ import {
 
 applySavedTheme();
 
-const backgroundToggle = document.querySelector(
-  "#settings-background-toggle",
-);
+const backgroundToggle = document.querySelector("#settings-background-toggle");
 const settingsStatus = document.querySelector("#settings-status");
 const backgroundPreferenceKey = "getpositive-background-images";
 
@@ -41,7 +39,7 @@ async function loadPagePartials() {
   });
 
   const settingsLink = document.querySelector(
-    '.site-nav a[href="./settings.html"]',
+    ".site-nav a[href='./settings.html']",
   );
 
   if (!settingsLink) {

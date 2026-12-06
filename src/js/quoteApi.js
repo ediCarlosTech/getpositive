@@ -16,9 +16,7 @@ export async function getRandomQuote() {
       data.length === 0 ||
       data.some(
         (item) =>
-          !item ||
-          typeof item.q !== "string" ||
-          typeof item.a !== "string",
+          !item || typeof item.q !== "string" || typeof item.a !== "string",
       )
     ) {
       throw new Error("Quote service returned an unexpected response.");
@@ -35,7 +33,7 @@ export async function getRandomQuote() {
           author,
         };
       })
-      .filter((quote) => quote.text);
+      .filter((item) => item.text);
 
     if (quotePool.length === 0) {
       throw new Error("Quote service returned no usable quotes.");
@@ -43,7 +41,7 @@ export async function getRandomQuote() {
   }
 
   const candidates = quotePool.filter(
-    (quote) => quote.id !== previousQuoteId,
+    (candidate) => candidate.id !== previousQuoteId,
   );
   const availableQuotes = candidates.length > 0 ? candidates : quotePool;
   const quote =

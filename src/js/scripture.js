@@ -18,9 +18,7 @@ const scriptureCard = document.querySelector(".quote-card");
 const scriptureBackground = document.querySelector("#scripture-background");
 const saveScriptureButton = document.querySelector("#save-scripture");
 const shareScriptureButton = document.querySelector("#share-scripture");
-const scriptureShareStatus = document.querySelector(
-  "#scripture-share-status",
-);
+const scriptureShareStatus = document.querySelector("#scripture-share-status");
 
 if (
   !referenceElement ||
@@ -57,8 +55,7 @@ function getFavorites() {
 
 function isSavedScripture(scripture) {
   return getFavorites().some(
-    (favorite) =>
-      favorite.type === "scripture" && favorite.id === scripture.id,
+    (favorite) => favorite.type === "scripture" && favorite.id === scripture.id,
   );
 }
 
@@ -73,13 +70,9 @@ function displayScripture(scripture) {
 }
 
 function updateBackground() {
-  const enabled =
-    localStorage.getItem(backgroundPreferenceKey) === "true";
+  const enabled = localStorage.getItem(backgroundPreferenceKey) === "true";
 
-  scriptureCard.classList.toggle(
-    "quote-card--with-background",
-    enabled,
-  );
+  scriptureCard.classList.toggle("quote-card--with-background", enabled);
 
   if (!enabled) {
     scriptureBackground.removeAttribute("src");
@@ -87,8 +80,7 @@ function updateBackground() {
   }
 
   const index = Math.floor(Math.random() * backgrounds.length);
-  scriptureBackground.src =
-    `${import.meta.env.BASE_URL}${backgrounds[index]}`;
+  scriptureBackground.src = `${import.meta.env.BASE_URL}${backgrounds[index]}`;
 }
 
 async function loadRandomScripture() {
@@ -162,16 +154,14 @@ saveScriptureButton.addEventListener("click", () => {
   const favorites = getFavorites();
   const isFavorite = favorites.some(
     (favorite) =>
-      favorite.type === "scripture" &&
-      favorite.id === currentScripture.id,
+      favorite.type === "scripture" && favorite.id === currentScripture.id,
   );
 
   const updatedFavorites = isFavorite
     ? favorites.filter(
         (favorite) =>
           !(
-            favorite.type === "scripture" &&
-            favorite.id === currentScripture.id
+            favorite.type === "scripture" && favorite.id === currentScripture.id
           ),
       )
     : [...favorites, { ...currentScripture, type: "scripture" }];
@@ -193,7 +183,7 @@ async function loadPagePartials() {
   });
 
   const scriptureLink = document.querySelector(
-    '.site-nav a[href="./scripture.html"]',
+    ".site-nav a[href='./scripture.html']",
   );
 
   if (!scriptureLink) {

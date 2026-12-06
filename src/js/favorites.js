@@ -4,7 +4,7 @@ import {
   initializeThemeToggle,
   loadPartial,
   setLocalStorage,
-  shareContent, } from "./utils.js";
+} from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
 applySavedTheme();
@@ -59,13 +59,9 @@ function getFavoriteType(favorite) {
 let currentFavoriteIndex = 0;
 
 function updateBackground() {
-  const enabled =
-    localStorage.getItem(backgroundPreferenceKey) === "true";
+  const enabled = localStorage.getItem(backgroundPreferenceKey) === "true";
 
-  favoriteCard.classList.toggle(
-    "quote-card--with-background",
-    enabled,
-  );
+  favoriteCard.classList.toggle("quote-card--with-background", enabled);
 
   if (!enabled) {
     favoriteBackground.removeAttribute("src");
@@ -77,8 +73,7 @@ function updateBackground() {
   }
 
   const index = Math.floor(Math.random() * backgrounds.length);
-  favoriteBackground.src =
-    `${import.meta.env.BASE_URL}${backgrounds[index]}`;
+  favoriteBackground.src = `${import.meta.env.BASE_URL}${backgrounds[index]}`;
 }
 
 function renderFavorite() {
@@ -105,8 +100,7 @@ function renderFavorite() {
     throw new Error(`Unknown favorite type: ${type}`);
   }
 
-  favoriteType.textContent =
-    type === "scripture" ? "Scripture" : "Quote";
+  favoriteType.textContent = type === "scripture" ? "Scripture" : "Quote";
   favoriteText.textContent = `“${favorite.text}”`;
 
   favoriteAttribution.textContent =
@@ -114,8 +108,7 @@ function renderFavorite() {
       ? `${favorite.reference} · ${favorite.translation}`
       : `— ${favorite.author}`;
 
-  favoritePosition.textContent =
-    `${currentFavoriteIndex + 1} of ${favorites.length}`;
+  favoritePosition.textContent = `${currentFavoriteIndex + 1} of ${favorites.length}`;
 
   nextButton.disabled = favorites.length < 2;
   updateBackground();
@@ -128,8 +121,7 @@ nextButton.addEventListener("click", () => {
     return;
   }
 
-  currentFavoriteIndex =
-    (currentFavoriteIndex + 1) % favorites.length;
+  currentFavoriteIndex = (currentFavoriteIndex + 1) % favorites.length;
 
   renderFavorite();
 });
@@ -172,7 +164,7 @@ async function loadPagePartials() {
   });
 
   const favoritesLink = document.querySelector(
-    '.site-nav a[href="./favorites.html"]',
+    ".site-nav a[href='./favorites.html']",
   );
 
   if (!favoritesLink) {

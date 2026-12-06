@@ -1,65 +1,83 @@
 <!doctype html>
 <html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Start your day with a positive thought."
+    />
+    <title>Get Positive 2.0</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Start your day with a positive thought." />
-  <title>Get Positive 2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
-    rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
 
-  <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/main.js" type="module"></script>
+  </head>
 
-  <script src="./js/main.js" type="module"></script>
-</head>
+  <body>
+    <header class="site-header" id="site-header"></header>
 
-<body>
-  <header class="site-header" id="site-header"></header>
+    <main class="page-content">
+      <section class="quote-card" aria-labelledby="quote-title">
+        <img class="quote-card__background" id="quote-background" alt="" />
 
-  <main class="page-content">
-    <section class="quote-card" aria-labelledby="quote-title">
-      <img class="quote-card__background" id="quote-background" alt="" />
+        <p class="quote-card__label" id="quote-title">Quote of the day</p>
 
-      <p class="quote-card__label" id="quote-title">Quote of the day</p>
+        <blockquote>
+          <p class="quote-card__text" id="quote-text"></p>
+          <p class="quote-card__author" id="quote-author"></p>
+        </blockquote>
+      </section>
 
-      <blockquote>
-        <p class="quote-card__text" id="quote-text"></p>
-        <p class="quote-card__author" id="quote-author"></p>
-      </blockquote>
-    </section>
+      <div class="quote-actions" role="group" aria-label="Quote actions">
+        <button
+          class="button button--primary"
+          id="save-quote"
+          type="button"
+          aria-pressed="false"
+        >
+          Save
+        </button>
+        <button class="button button--secondary" id="share-quote" type="button">
+          Share
+        </button>
+        <button class="button button--accent" id="new-quote" type="button">
+          New Quote
+        </button>
+      </div>
 
-    <div class="quote-actions" role="group" aria-label="Quote actions">
-      <button class="button button--primary" id="save-quote" type="button" aria-pressed="false">
-        Save
-      </button>
-      <button class="button button--secondary" id="share-quote" type="button">Share</button>
-      <button class="button button--accent" id="new-quote" type="button">
-        New Quote
-      </button>
-    </div>
+      <p
+        class="share-status"
+        id="share-status"
+        role="status"
+        aria-live="polite"
+      ></p>
 
-    <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      <aside class="notice" id="background-notice">
+        <button
+          class="notice__close"
+          id="dismiss-background-notice"
+          type="button"
+          aria-label="Fechar esta mensagem"
+        >
+          ×
+        </button>
 
-    <aside class="notice" id="background-notice">
-      <button class="notice__close" id="dismiss-background-notice" type="button" aria-label="Fechar esta mensagem">
-        ×
-      </button>
+        <p>Want inspirational background images with your quotes?</p>
+        <p>
+          Enable background images in
+          <a href="./settings.html">Settings</a>.
+        </p>
+      </aside>
+    </main>
 
-      <p>Want inspirational background images with your quotes?</p>
-      <p>
-        Enable background images in
-        <a href="./settings.html">Settings</a>.
-      </p>
-    </aside>
-
-  </main>
-
-  <footer class="site-footer" id="site-footer"></footer>
-</body>
-
+    <footer class="site-footer" id="site-footer"></footer>
+  </body>
 </html>

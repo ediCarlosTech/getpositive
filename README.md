@@ -1,24 +1,43 @@
-# BYU-Pathway Worldwide Online
+# Get Positive 2.0
 
-## WDD 330 - Web Frontend Development II
+Get Positive 2.0 is a responsive web application that encourages users with inspirational quotes and scripture. This project was developed for the WDD 330 final project.
 
-### ⛺ SleepOutside Starter Code
+## Features
 
-- This repository is the start of the SleepOutside web application project for WDD 330. The repository contains branches which are checkpoints for the team and individual assignments throughout the course.
+- Displays inspirational quotes from ZenQuotes.
+- Loads scripture from a curated list of 100 references and retrieves the verse text in the KJV translation.
+- Saves and removes favorite quotes and scripture using browser local storage.
+- Lets users share quotes and scripture.
+- Provides light and dark themes and an option to show inspirational background images.
+- Includes Home, Scripture, Favorites, and Settings pages.
 
-- <https://byui-cse.github.io/wdd330-ww-course/week01/team.html>
+## Technologies
 
-### Prerequisites
+- HTML
+- CSS
+- JavaScript ES modules
+- Vite
+- Node.js and Express
+- Local storage
 
-- You must have Node installed to run the following commands.
-[WDD 330 Setup Environment](https://byui-cse.github.io/wdd330-ww-course/intro/)
+## APIs
 
-### Common Workflow Commands
+- **ZenQuotes** — Quotes are requested by the Express server through `/api/quotes` and cached for one hour.
+- **Bible-API.com** — Scripture references are selected from `src/json/scripture-references.json` and requested through `/api/scripture/random`.
 
-- `npm run lint` to run ESLint against your code to find errors.
-- `npm run format` to run Prettier to automatically format your code.
-- `npm run start` starts up a local server and updates on any JS or CSS/SCSS
-- `npm run build` to build final files when you are ready to turn in.
+The Bible API requests use the KJV translation.
 
----
-_BYU-Pathway Worldwide improves lives through access to spiritually based, online affordable higher education. Its mission is to develop disciples of Jesus Christ who are leaders in their homes, the Church, and their communities._
+## Data files
+
+- `src/json/quotes.json` provides the initial quote displayed while the quote API request loads.
+- `src/json/scripture-references.json` contains the curated scripture references used by the server.
+- `src/json/scriptures.json` is retained as sample data for demonstration; the Scripture page uses the Bible API.
+
+## Run locally
+
+You need Node.js 18 or later.
+
+Install the dependencies:
+
+```bash
+npm install
