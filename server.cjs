@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const scriptureReferences = require("./src/json/scripture-references.json");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -53,6 +54,56 @@ app.get("/api/quotes", async (request, response) => {
     return response.status(502).json({ error: "Quote service is unavailable." });
   } finally {
     pendingRequest = null;
+  }
+});
+
+app.get("/api/scripture/random", async (request, response) => {
+  try {
+    const randomIndex = Math.floor(
+      Math.random() * scriptureReferences.length,
+    );
+    const reference = scriptureReferences[randomIndex];
+    const referenceForUrl = reference.replace(/ /g, "+");
+
+    const upstreamResponse = await fetch(
+      `https://bible-api.com/${referenceForUrl}?translation=kjv`,
+    );
+
+    if (!upstreamResponse.ok) {
+      return response
+        .status(502)
+        .json({ error: `Bible API returned HTTP ${upstreamResponse.status}.` });
+    }
+
+    const data = await upstreamResponse.json();
+    const verse =
+      data && Array.isArray(data.verses) ? data.verses[0] : null;
+
+    if (
+      !verse ||
+      typeof verse.book_id !== "string" ||
+      typeof verse.chapter !== "number" ||
+      typeof verse.verse !== "number" ||
+      typeof data.reference !== "string" ||
+      typeof data.text !== "string" ||
+      typeof data.translation_id !== "string"
+    ) {
+      return response
+        .status(502)
+        .json({ error: "Bible API returned an unexpected response." });
+    }
+
+    return response.json({
+      id: `${verse.book_id}-${verse.chapter}-${verse.verse}`,
+      reference: data.reference,
+      text: data.text.trim(),
+      translation: data.translation_id.toUpperCase(),
+    });
+  } catch (error) {
+    console.error("Could not load a random scripture:", error);
+    return response
+      .status(502)
+      .json({ error: "Scripture service is unavailable." });
   }
 });
 

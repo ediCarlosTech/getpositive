@@ -4,8 +4,8 @@ import {
   initializeThemeToggle,
   loadPartial,
   setLocalStorage,
-  shareContent, } from "./utils.js";
-import scriptures from "../json/scriptures.json";
+  shareContent,
+} from "./utils.js";
 import backgrounds from "../json/backgrounds.json";
 
 applySavedTheme();
@@ -17,7 +17,6 @@ const newScriptureButton = document.querySelector("#new-scripture");
 const scriptureCard = document.querySelector(".quote-card");
 const scriptureBackground = document.querySelector("#scripture-background");
 const saveScriptureButton = document.querySelector("#save-scripture");
-
 const shareScriptureButton = document.querySelector("#share-scripture");
 const scriptureShareStatus = document.querySelector(
   "#scripture-share-status",
@@ -28,8 +27,8 @@ if (
   !textElement ||
   !translationElement ||
   !newScriptureButton ||
-    !scriptureCard ||
-    !scriptureBackground ||
+  !scriptureCard ||
+  !scriptureBackground ||
   !saveScriptureButton ||
   !shareScriptureButton ||
   !scriptureShareStatus
@@ -37,11 +36,10 @@ if (
   throw new Error("Scripture page elements not found.");
 }
 
-if (scriptures.length === 0) {
-  throw new Error("No scriptures available.");
-}
-
 const favoritesKey = "getpositive-favorites";
+const backgroundPreferenceKey = "getpositive-background-images";
+
+let currentScripture = null;
 
 function getFavorites() {
   const favorites = getLocalStorage(favoritesKey);
@@ -64,20 +62,15 @@ function isSavedScripture(scripture) {
   );
 }
 
-let currentScriptureIndex = 0;
-
 function displayScripture(scripture) {
   referenceElement.textContent = scripture.reference;
   textElement.textContent = `“${scripture.text}”`;
-    translationElement.textContent = scripture.translation;
-    
-    const isFavorite = isSavedScripture(scripture);
+  translationElement.textContent = scripture.translation;
 
-    saveScriptureButton.textContent = isFavorite ? "Saved" : "Save";
-    saveScriptureButton.setAttribute("aria-pressed", String(isFavorite));
+  const isFavorite = isSavedScripture(scripture);
+  saveScriptureButton.textContent = isFavorite ? "Saved" : "Save";
+  saveScriptureButton.setAttribute("aria-pressed", String(isFavorite));
 }
-
-const backgroundPreferenceKey = "getpositive-background-images";
 
 function updateBackground() {
   const enabled =
@@ -94,35 +87,67 @@ function updateBackground() {
   }
 
   const index = Math.floor(Math.random() * backgrounds.length);
-
   scriptureBackground.src =
     `${import.meta.env.BASE_URL}${backgrounds[index]}`;
 }
 
-updateBackground();
+async function loadRandomScripture() {
+  newScriptureButton.disabled = true;
+  scriptureShareStatus.textContent = "";
 
-displayScripture(scriptures[currentScriptureIndex]);
-newScriptureButton.disabled = scriptures.length < 2;
+  try {
+    const response = await fetch("/api/scripture/random");
 
-newScriptureButton.addEventListener("click", () => {
-  const offset =
-    1 + Math.floor(Math.random() * (scriptures.length - 1));
+    if (!response.ok) {
+      throw new Error(`Scripture API returned HTTP ${response.status}.`);
+    }
 
-  currentScriptureIndex =
-    (currentScriptureIndex + offset) % scriptures.length;
+    const scripture = await response.json();
 
-    displayScripture(scriptures[currentScriptureIndex]);
+    if (
+      !scripture ||
+      typeof scripture.id !== "string" ||
+      typeof scripture.reference !== "string" ||
+      typeof scripture.text !== "string" ||
+      typeof scripture.translation !== "string"
+    ) {
+      throw new Error("Scripture API returned an unexpected response.");
+    }
+
+    currentScripture = scripture;
+    displayScripture(currentScripture);
     updateBackground();
-});
+  } catch (error) {
+    console.error("Could not load a random scripture:", error);
+    scriptureShareStatus.textContent =
+      "Could not load a scripture. Please try again.";
 
-// share scripture
+    if (!currentScripture) {
+      referenceElement.textContent = "Scripture unavailable";
+      textElement.textContent = "Please try again.";
+      translationElement.textContent = "";
+    }
+  } finally {
+    newScriptureButton.disabled = false;
+    saveScriptureButton.disabled = !currentScripture;
+    shareScriptureButton.disabled = !currentScripture;
+  }
+}
+
+saveScriptureButton.disabled = true;
+shareScriptureButton.disabled = true;
+
+newScriptureButton.addEventListener("click", loadRandomScripture);
+
 shareScriptureButton.addEventListener("click", () => {
-  const scripture = scriptures[currentScriptureIndex];
+  if (!currentScripture) {
+    return;
+  }
 
   shareContent(
     {
       title: "Get Positive 2.0 | Scripture",
-      text: `“${scripture.text}” — ${scripture.reference} (${scripture.translation})`,
+      text: `“${currentScripture.text}” — ${currentScripture.reference} (${currentScripture.translation})`,
       url: window.location.href,
     },
     scriptureShareStatus,
@@ -130,11 +155,15 @@ shareScriptureButton.addEventListener("click", () => {
 });
 
 saveScriptureButton.addEventListener("click", () => {
-  const scripture = scriptures[currentScriptureIndex];
+  if (!currentScripture) {
+    return;
+  }
+
   const favorites = getFavorites();
   const isFavorite = favorites.some(
     (favorite) =>
-      favorite.type === "scripture" && favorite.id === scripture.id,
+      favorite.type === "scripture" &&
+      favorite.id === currentScripture.id,
   );
 
   const updatedFavorites = isFavorite
@@ -142,13 +171,13 @@ saveScriptureButton.addEventListener("click", () => {
         (favorite) =>
           !(
             favorite.type === "scripture" &&
-            favorite.id === scripture.id
+            favorite.id === currentScripture.id
           ),
       )
-    : [...favorites, { ...scripture, type: "scripture" }];
+    : [...favorites, { ...currentScripture, type: "scripture" }];
 
   setLocalStorage(favoritesKey, updatedFavorites);
-  displayScripture(scripture);
+  displayScripture(currentScripture);
 });
 
 async function loadPagePartials() {
@@ -174,6 +203,7 @@ async function loadPagePartials() {
   scriptureLink.setAttribute("aria-current", "page");
 }
 
+loadRandomScripture();
 loadPagePartials().catch((error) => {
   console.error("Failed to load scripture page partials:", error);
 });
