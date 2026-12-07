@@ -1,55 +1,57 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Get Positive 2.0 | Favorites</title>
-    <link rel="stylesheet" href="./css/style.css" />
-    <script src="./js/favorites.js" type="module"></script>
-  </head>
 
-  <body>
-    <header class="site-header" id="site-header"></header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Positive 2.0 | Favorites</title>
 
-    <main class="page-content">
-      <h1>Favorites</h1>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet" />
+    
+  <link rel="stylesheet" href="./css/style.css" />
 
-      <p id="favorites-empty" hidden>You haven't saved any favorites yet.</p>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
 
-      <section class="quote-card" id="favorite-card" hidden>
-        <img class="quote-card__background" id="favorite-background" alt="" />
+  <script src="./js/favorites.js" type="module"></script>
+</head>
 
-        <p class="quote-card__label" id="favorite-type"></p>
+<body>
+  <header class="site-header" id="site-header"></header>
 
-        <blockquote>
-          <p class="quote-card__text" id="favorite-text"></p>
-        </blockquote>
+  <main class="page-content">
+    <h1>Favorites</h1>
 
-        <p class="quote-card__author" id="favorite-attribution"></p>
-      </section>
+    <p id="favorites-empty" hidden>You haven't saved any favorites yet.</p>
 
-      <p id="favorite-position" aria-live="polite"></p>
+    <section class="quote-card" id="favorite-card" hidden>
+      <img class="quote-card__background" id="favorite-background" alt="" />
 
-      <div
-        class="quote-actions"
-        id="favorite-actions"
-        role="group"
-        aria-label="Favorite actions"
-        hidden
-      >
-        <button class="button button--primary" id="next-favorite" type="button">
-          Next Favorite
-        </button>
-        <button
-          class="button button--primary"
-          id="remove-favorite"
-          type="button"
-        >
-          Remove
-        </button>
-      </div>
-    </main>
+      <p class="quote-card__label" id="favorite-type"></p>
 
-    <footer class="site-footer" id="site-footer"></footer>
-  </body>
+      <blockquote>
+        <p class="quote-card__text" id="favorite-text"></p>
+      </blockquote>
+
+      <p class="quote-card__author" id="favorite-attribution"></p>
+    </section>
+
+    <p id="favorite-position" aria-live="polite"></p>
+
+    <div class="quote-actions" id="favorite-actions" role="group" aria-label="Favorite actions" hidden>
+      <button class="button button--primary" id="next-favorite" type="button">
+        Next Favorite
+      </button>
+      <button class="button button--primary" id="remove-favorite" type="button">
+        Remove
+      </button>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+
 </html>

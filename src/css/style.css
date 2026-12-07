@@ -168,6 +168,18 @@ a {
   padding: 0 0 1rem;
   border-bottom: 1px solid var(--color-border);
   color: var(--color-primary);
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.brand--drawer__title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.site-nav .brand--drawer .brand__tagline {
+  grid-column: 1;
 }
 
 .site-nav .brand__name {
